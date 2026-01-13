@@ -1,0 +1,38 @@
+<div class="container">
+    <h1 align="center">Volume Calculator</h1><br>
+    <select id="selectOption" [(ngModel)]="selectedShape" (change)="TypeChange()">
+      <option selected value="rectangle_prism">Rectangle Prism</option>
+      <option value="sphere">Sphere</option>
+      <option value="cube">Cube</option>
+      <option value="cylinder">Cylinder</option>
+      <option value="trapizoid">Trapizoid</option>
+    </select>
+  
+    <div [hidden]="selectedShape !== 'rectangle_prism'">
+      <input type="number" id="rectangle_prism_length" [(ngModel)]="rectangle_prism_length" step="0.01" placeholder="Enter Length">
+      <input type="number" id="rectangle_prism_breadth" [(ngModel)]="rectangle_prism_breadth" step="0.01" placeholder="Enter Breadth">
+      <input type="number" id="rectangle_prism_height" [(ngModel)]="rectangle_prism_height" step="0.01" placeholder="Enter Height">
+    </div>
+    <div [hidden]="selectedShape !== 'sphere'">
+      <input type="number" id="radius" [(ngModel)]="radius" step="0.01" placeholder="Enter Radius">
+    </div>
+    <div [hidden]="selectedShape !== 'cube'">
+        <input type="number" id="side" [(ngModel)]="side" step="0.01" placeholder="Enter Side">
+      </div>
+      <div [hidden]="selectedShape !== 'cylinder'">
+        <input type="number" id="cylinder_radius" [(ngModel)]="cylinder_radius" step="0.01" placeholder="Enter Radius">
+        <input type="number" id="cylinder_height" [(ngModel)]="cylinder_height" step="0.01" placeholder="Enter Height">
+      </div>
+      <div [hidden]="selectedShape !== 'trapizoid'">
+        <input type="number" id="trapizoid_base_a" [(ngModel)]="trapizoid_base_a" step="0.01" placeholder="Enter Base A">
+        <input type="number" id="trapizoid_base_b" [(ngModel)]="trapizoid_base_b" step="0.01" placeholder="Enter Base B">
+        <input type="number" id="trapizoid_height" [(ngModel)]="trapizoid_height" step="0.01" placeholder="Enter Height">
+      </div>
+    <div class="button-calculate" align="center">
+    <button (click)="calculateVolume()">Calculate Volume</button>
+    </div>
+    <div *ngIf="resultFlag" class="message-result" align="center">
+      <p *ngIf="area!==-1">Volume of {{selectedShape| titlecase}} is: {{ area }} Unit</p>
+    </div>
+  </div>
+  

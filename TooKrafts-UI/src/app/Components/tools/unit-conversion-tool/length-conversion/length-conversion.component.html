@@ -1,0 +1,25 @@
+<div class="container">
+    <h1 align="center">Length Calculator</h1><br>
+  <select id="fromUnit" [(ngModel)]="fromUnit" (change)="SelectionChange()">
+    <option value="source">Select Length Unit</option>
+    <option value="meter">Meter</option>
+    <option value="foot">Foot</option>
+    <!-- Add more length units as needed -->
+  </select>
+  <select id="toUnit" [(ngModel)]="toUnit">
+    <option value="target">Select Target Length Type</option>
+    <option value="meter">Meter</option>
+    <option value="foot">Foot</option>
+    <!-- Add more length units as needed -->
+  </select>
+
+  <br />
+  <input id="inputLength" [(ngModel)]="inputLength" type="number" [placeholder]="inputPlaceholder" />
+  <div class="button-calculate" align="center">
+        <button (click)="convert()">Convert</button>
+  </div>
+  <div *ngIf="resultFlag" class="message-result" align="center">
+    <p *ngIf="result">{{inputLength}} {{fromUnit}} in {{toUnit}} is {{ result | number }} {{toUnit}}</p>
+  </div>
+  </div>
+  

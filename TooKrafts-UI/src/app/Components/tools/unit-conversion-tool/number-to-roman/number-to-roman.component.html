@@ -1,0 +1,14 @@
+<div class="container">
+    <h1 align="center">Number to Roman Converter</h1><br>
+    
+  
+      <input type="number" id="num" [(ngModel)]="num" step="0.01" placeholder="Enter Number" (focus)="onInputFocus()">
+      
+    <div class="button-calculate" align="center">
+    <button (click)="NumberToRoman()">Calculate Area</button>
+    </div>
+    <div *ngIf="resultFlag" class="message-result" align="center">
+      <p>{{num}} in Roman is {{ result }}</p>
+    </div>
+  </div>
+  

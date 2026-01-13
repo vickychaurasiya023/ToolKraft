@@ -1,0 +1,20 @@
+.table-container {
+    overflow: auto;
+  }
+  
+  table {
+    table-layout: fixed;
+    width: 100%;
+  }
+  
+  .fixed-column {
+    width: 200px;
+  }
+  
+  .scrollable-column {
+    /* Adjust the width to your needs */
+    width: 500px;
+    /* Enable scrolling for the scrollable column */
+    overflow: auto;
+  }
+  

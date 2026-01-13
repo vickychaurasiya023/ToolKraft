@@ -1,0 +1,44 @@
+<div class="container">
+    <h1 align="center">Search IFSC Code</h1><br>
+    <select id="selectOption" [(ngModel)]="selectedShape" (change)="TypeChange()">
+      <option selected value="rectangle">Rectangle</option>
+      <option value="circle">Circle</option>
+      <option value="square">Square</option>
+      <option value="triangle">Triangle</option>
+      <option value="parallelogram">Parallelogram</option>
+      <option value="trapizoid">Trapizoid</option>
+    </select>
+  
+    <div [hidden]="selectedShape !== 'rectangle'">
+      <input type="number" id="length" [(ngModel)]="length" step="0.01" placeholder="Enter Length">
+      
+      <input type="number" id="width" [(ngModel)]="width" step="0.01" placeholder="Enter Width">
+    </div>
+  
+    <div [hidden]="selectedShape !== 'circle'">
+      <input type="number" id="radius" [(ngModel)]="radius" step="0.01" placeholder="Enter Radius">
+    </div>
+    <div [hidden]="selectedShape !== 'square'">
+        <input type="number" id="side" [(ngModel)]="side" step="0.01" placeholder="Enter Side">
+      </div>
+      <div [hidden]="selectedShape !== 'triangle'">
+        <input type="number" id="triangle_base" [(ngModel)]="triangle_base" step="0.01" placeholder="Enter Base">
+        <input type="number" id="triangle_height" [(ngModel)]="triangle_height" step="0.01" placeholder="Enter Height">
+      </div>
+      <div [hidden]="selectedShape !== 'parallelogram'">
+        <input type="number" id="parallelogram_base" [(ngModel)]="parallelogram_base" step="0.01" placeholder="Enter Base">
+        <input type="number" id="parallelogram_height" [(ngModel)]="parallelogram_height" step="0.01" placeholder="Enter Height">
+      </div>
+      <div [hidden]="selectedShape !== 'trapizoid'">
+        <input type="number" id="trapizoid_base_a" [(ngModel)]="trapizoid_base_a" step="0.01" placeholder="Enter Base A">
+        <input type="number" id="trapizoid_base_b" [(ngModel)]="trapizoid_base_b" step="0.01" placeholder="Enter Base B">
+        <input type="number" id="trapizoid_height" [(ngModel)]="trapizoid_height" step="0.01" placeholder="Enter Height">
+      </div>
+    <div class="button-calculate" align="center">
+    <button (click)="calculateArea()">Calculate Area</button>
+    </div>
+    <div *ngIf="resultFlag" class="message-result" align="center">
+      <p *ngIf="area!==-1">Area of {{selectedShape| titlecase}} is: {{ area }} Unit</p>
+    </div>
+  </div>
+  

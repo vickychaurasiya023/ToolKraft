@@ -1,0 +1,64 @@
+/* shape-selector.component.css */
+
+/* Style for the container */
+.container {
+  width: 60%; /* Set the width to 60% */
+  margin: 0 auto; /* Center the container horizontally */
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for input fields */
+input[type="number"] {
+  width: 100%;
+  padding: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+/* Style for the select box */
+select {
+  width: 100%;
+  padding: 5px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+}
+
+/* Style for hiding/showing input sections */
+[hidden] {
+  display: none;
+}
+
+.button-calculate{
+    margin-top:30px;
+    margin-bottom: 15px;
+}
+.button-calculate button{
+  color: #131212;
+  border: 2px solid rgb(81, 10, 163);
+  border-radius: 0px;
+  padding: 10px 20px;
+  display: inline-block;
+  font-family: "Lucida Console", Monaco, monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 0 #162944;
+  -webkit-transition: ease-out 0.4s;
+  -moz-transition: ease-out 0.4s;
+  transition: ease-out 0.4s;
+}
+.button-calculate button:hover{
+  box-shadow: inset 400px 50px 0 0 #162944;
+  color:white;
+}
+.message-result{
+  text-align:center;
+  padding-top:10px;
+  padding-bottom: 1px;
+  background-color: aquamarine;
+}
